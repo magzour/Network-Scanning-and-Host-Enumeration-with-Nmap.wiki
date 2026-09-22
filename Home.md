@@ -1,0 +1,82 @@
+Welcome to the Network-Scanning-and-Host-Enumeration-with-Nmap wiki!
+
+
+Project 2: Network Scanning
+and Host Enumeration with
+Nmap
+Objective:
+In this project, you’ll get to explore Nmap—an essential tool for any SOC analyst! You'll learn how
+to scan networks, find active devices, and take a closer look at the services they’re running.
+Mastering this skill will empower you to discover unknown devices, evaluate potential
+vulnerabilities, and monitor unauthorized access attempts. Let’s dive in and get started on this
+exciting journey!
+Required Tools / Prerequisites
+● Basic knowledge of networking (IP addresses, ports, protocols)
+● A computer with:
+1. Nmap (free download: https://nmap.org/download.html)
+2. Terminal/Command Prompt access
+3. Notepad or VS Code (for notes/documentation)
+Quick Reference: Linux Command Basics
+● If you're on macOS or Linux (or using WSL), here are some commands to help navigate
+the terminal:
+2
+Instructions
+Step 1: Install Nmap
+1. Visit the official Nmap website: https://nmap.org/download.html
+
+<img width="2021" height="1344" alt="image" src="https://github.com/user-attachments/assets/bdb7dd0e-49e5-4ceb-b30c-3aa19da4f66f" />
+
+Choose the appropiate installer ( I will be choosing Windows)
+
+<img width="1469" height="476" alt="image" src="https://github.com/user-attachments/assets/5e24c765-4159-46be-82d5-f7abb725e234" />
+
+NExt pick the .exe file for the installer you need
+            - You leave everything as the default when you begin the installer wizard
+
+
+Once nmap is installed you will open up the cmd window via the search bar in windows and run an ipconfig command
+
+<img width="1202" height="1195" alt="image" src="https://github.com/user-attachments/assets/43e31f25-9b41-4e14-bd3e-6decfe1c9275" />
+
+
+<img width="2303" height="1431" alt="image" src="https://github.com/user-attachments/assets/493d5f9a-2ff3-4fe8-b4c8-af0e52cb25ab" />
+
+             - When we run the ipconfig it will list the network configuration for the machine, including the ip address, subnet mask and default gateway
+
+              - Our local ip address will be listed on the IPv4 Address line.
+
+<img width="1331" height="758" alt="image" src="https://github.com/user-attachments/assets/cd2bfd90-aa22-497d-b1db-1f444249bacf" />
+
+                - You will also find the subnet mask which will tell us what our subnet range is.
+
+                 - We figure on the range by converting the subnet mask octet's into binary numbers
+
+255 in binary is 11111111 (8 ones)
+
+255 in binary is 11111111 (8 ones)
+
+252 in binary is 11111100 (6 ones)
+
+0 in binary is 00000000 (0 ones)
+
+If you add up the ones (8 + 8 + 6 + 0), you get exactly 22.
+
+Which makes the subnet mask range 10.120.152.0/22
+
+                  - You can also use the an Ip subnet calculator like the one here
+                                https://www.calculator.net/ip-subnet-calculator.html
+
+
+Results for ipconfig
+        - IPv4: 10.120.155.250
+        - Subnet Mask: 255.255.252.0
+        - Subnet Range: 10.120.152.0/22
+
+
+3. Scanning for active devices
+
+     - We will now begin a ping scan to find live hosts on our network. 
+
+                  -sn (No port scan) A ping scan can help us find which devices are active on the network without doing a port scan.
+
+                  ** NOTE: In order to run a ping -sn scan you will need nmap installed
