@@ -80,3 +80,44 @@ Results for ipconfig
                   -sn (No port scan) A ping scan can help us find which devices are active on the network without doing a port scan.
 
                   ** NOTE: In order to run a ping -sn scan you will need nmap installed
+
+<img width="938" height="760" alt="image" src="https://github.com/user-attachments/assets/82770370-2a80-441c-bb6f-cca7bbcabdcd" />
+
+
+On this network we only have one active host
+
+<img width="921" height="721" alt="image" src="https://github.com/user-attachments/assets/342bb715-3c64-44c9-b3c6-122b976c8b78" />
+
+We will next run an nmap scan on the active host but will add the -sV flag
+             " nmap -sV 192.168.1.1 "
+
+        -sV (Nmap) Service/Version detection: This flag when added to the nmap command will scan open ports and will try to indentify the specific services and their versions that are running on each of the ports that were scanned.
+
+<img width="949" height="755" alt="image" src="https://github.com/user-attachments/assets/08ccb947-af3d-4818-9139-4c4175c3e8b3" />
+
+      - This listed the open ports as
+                  * 135/tcp
+                  * 139/tcp
+                  * 445/tcp
+                  * 2179/tcp
+                  * 5432/tcp
+       - Not listed: 995 closed TCP ports.
+       - This tells us that only 5 ports are open based on the 1000 ports that were scanned.
+
+
+Services ( ?: When there is a question mark after a service it means that it could not confirm the service from the port scan)
+    - Port 135: msrpc
+    - Port 139: netbios-ssn
+    - Port 445: microsoft-ds?
+    - Port 2179: vmrdp?
+    - Port 5432: postgresql
+
+If we wanted to save our port scans we can enter the following flags to the command -oN *(scan_results.txt) 192.168.1.1
+
+   - You can name the file what you need when saving it
+        - I have saved the file to my documents folder
+              - nmap -sV -oN C:\Users\"ENTER USER NAME"\Documents\scan_results.txt 192.168.1.1
+
+- You can open it any application needed.
+
+<img width="1634" height="945" alt="image" src="https://github.com/user-attachments/assets/4c9a4713-ecc6-4249-aaee-77f747b21c83" />
