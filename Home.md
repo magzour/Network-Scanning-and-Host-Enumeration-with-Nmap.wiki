@@ -146,3 +146,33 @@ nmap -sV 192.168.1.226
 <img width="885" height="135" alt="image" src="https://github.com/user-attachments/assets/0cf34493-2b36-4451-8784-c3fc0d7f0648" />
 
    ** The scan was taking a while and was able to find online that since the device I am scanning is an Apple device the firewalls on the mahine will drop packets on closed ports rather than rejecting them which is why it was taking longer as expected.
+
+- We will no be doing a -sV scan on a differnet Ip address.
+     nmap -sV 192.168.1.1
+
+<img width="1069" height="350" alt="image" src="https://github.com/user-attachments/assets/9bf2178c-25f2-4f3e-83c7-25fa0fcadc1f" />
+
+Now that we have a scan of 192.168.1.1 we will be saving the scan results like we did before.
+
+we get the following when we combine the two scan results and create a table in Excel
+
+<img width="807" height="910" alt="image" src="https://github.com/user-attachments/assets/4d196cfa-77b3-4b8d-9a00-5ac96bd55d4d" />
+
+Since we are now able to do more of a deep dive since we are on our home network we will be doing a targeted scan on 192.168.1.183 specifically port 445 and 2179
+
+we will do this by adding -sC to the script
+    -sC stands for scan the the C refers to the common or default set of NSE scripts)
+
+<img width="1071" height="560" alt="image" src="https://github.com/user-attachments/assets/f2c43515-0dbb-4d8f-870d-01518f62d8d8" />
+
+
+The script did not provide us any more information.
+
+** There were other scripting option that I tried but they were not able to provide the information I was looking for. 
+       nmap -sV -O --script smb-os-discovery,smb2-capabilities -p 135,139,445 192.168.1.183
+
+nmap -A -p 135,445,2179 192.168.1.183
+
+<img width="2303" height="1115" alt="image" src="https://github.com/user-attachments/assets/ee9d105a-ff2a-43ef-8638-d7e58b7cc18c" />
+
+We do not need the version for these specific services to continue with this project.
