@@ -121,3 +121,28 @@ If we wanted to save our port scans we can enter the following flags to the comm
 - You can open it any application needed.
 
 <img width="1634" height="945" alt="image" src="https://github.com/user-attachments/assets/4c9a4713-ecc6-4249-aaee-77f747b21c83" />
+
+
+
+*** I have changed to my private network ***
+
+-IPv4: 192.168.1.183
+-Subnet Mask: 255.255.255.0
+-DEfault GAteway: 192.168.1.1
+
+nmap -sV 192.168.1.1
+
+<img width="1064" height="322" alt="image" src="https://github.com/user-attachments/assets/2a19db29-7c4e-4b01-b5a6-a0fec95ad86c" />
+
+nmap -sn 192.168.1.1/24
+
+<img width="837" height="645" alt="image" src="https://github.com/user-attachments/assets/a5e48b29-804b-45b1-9946-5fc948902503" />
+
+
+I choose one of the ip address from the -sn scan 192.168.1.226
+
+nmap -sV 192.168.1.226
+
+<img width="885" height="135" alt="image" src="https://github.com/user-attachments/assets/0cf34493-2b36-4451-8784-c3fc0d7f0648" />
+
+   ** The scan was taking a while and was able to find online that since the device I am scanning is an Apple device the firewalls on the mahine will drop packets on closed ports rather than rejecting them which is why it was taking longer as expected.
