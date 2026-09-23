@@ -176,3 +176,34 @@ nmap -A -p 135,445,2179 192.168.1.183
 <img width="2303" height="1115" alt="image" src="https://github.com/user-attachments/assets/ee9d105a-ff2a-43ef-8638-d7e58b7cc18c" />
 
 We do not need the version for these specific services to continue with this project.
+
+
+We will now be doing a deep dive on one of the ip addresss.
+
+nmap -O 192.168.0.181 -oN task1_os_detection.txt
+
+<img width="962" height="416" alt="image" src="https://github.com/user-attachments/assets/26dd5387-f93f-4a3c-934d-ad440d86fd1c" />
+Lets break the script down.
+
+            -O: This flag option allows you to identify the operating system in use, making it easier to nalyze your targets
+
+             -oN: The -oN will allow us to save the results as the format we want.
+
+Field | Value
+Target IP: 192.168.0.1
+Detected OS: Too many fingerprints match this hose to give specific OS details
+MAC Address: 00:84:1E:A5:DC:21 (Cisco Meraki)
+Network Distance: 1 hops
+
+Task 2: TCP SYN Scan
+
+We will be using the same ip from the previous step 192.168.0.1
+
+nmap -sS 192.168.0.1 -oN task2_syn_scan.txt
+
+Lets break down the sciprt
+      - sS: TCP SYN scan is known for being stealthy and fast, which makes it ideal for this task.
+
+      -oN: Saves the output into the format of our choosing
+
+<img width="1053" height="379" alt="image" src="https://github.com/user-attachments/assets/34a9d619-71d8-4362-92cd-02b494e3b457" />
